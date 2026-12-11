@@ -39,5 +39,18 @@ namespace diakok_JSON
 
             dataGrid.ItemsSource = diakok;
         }
+        private void HozzaadButton_Click(object sender, RoutedEventArgs e)
+        {
+            string vezeteknev = vezeteknevTextBox.Text;
+            string keresztnev = keresztnevTextBox.Text;
+            string telefonszam = telefonszamTextBox.Text;
+            string emailcim = emailcimTextBox.Text;
+            string telefonTipus = telefonTipusComboBox.SelectedItem.ToString();
+            int zsebpénz = int.Parse(zsebpénzTextBox.Text);
+            Nev nev = new Nev(vezeteknev, keresztnev);
+            Diak ujDiak = new Diak(nev, telefonszam, emailcim, zsebpénz, telefonTipus);
+            diakok.Add(ujDiak);
+            dataGrid.Items.Refresh();
+        }
     }
 }
