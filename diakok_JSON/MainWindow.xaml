@@ -29,6 +29,8 @@
                 <ComboBoxItem Content="Iphone" />
                 <ComboBoxItem Content="Egyéb" />
             </ComboBox>
+            <Button Content="Betöltés" Click="BetoltesButton_Click" Margin="5" />
+            <Button Content="Mentés" Click="MentesButton_Click" Margin="5" />
             <Button Content="Hozzáadás" Click="HozzaadButton_Click" Margin="5" />
             <Button Content="Módosítás" Click="ModositasButton_Click" Margin="5" />
             <Button Content="Törlés" Click="TorlesButton_Click" Margin="5" />

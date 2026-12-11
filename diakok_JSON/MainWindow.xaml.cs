@@ -54,6 +54,26 @@ namespace diakok_JSON
             string fajlba = JsonSerializer.Serialize(diakok, options);
             File.WriteAllText(filePath, fajlba);
         }
+        private void BetoltesButton_Click(object sender, RoutedEventArgs e)
+        {
+            string filePath = System.IO.Path.Combine(
+                AppContext.BaseDirectory,
+                "diakok.json");
+
+            if (!File.Exists(filePath))
+            {
+                MessageBox.Show("Nem található a diakok.json fájl.");
+                return;
+            }
+
+            Load();
+            MessageBox.Show("Betöltve: diakok.json");
+        }
+        private void MentesButton_Click(object sender, RoutedEventArgs e)
+        {
+            kiiras();
+            MessageBox.Show("Mentve: diakok.json");
+        }
         private void HozzaadButton_Click(object sender, RoutedEventArgs e)
         {
             string vezeteknev = vezeteknevTextBox.Text;
