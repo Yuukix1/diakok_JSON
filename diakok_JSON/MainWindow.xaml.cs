@@ -11,6 +11,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Text.Json;
 using System.IO;
+using System.Text.Encodings.Web;
 
 namespace diakok_JSON
 {
@@ -39,6 +40,20 @@ namespace diakok_JSON
 
             dataGrid.ItemsSource = diakok;
         }
+        private void kiiras()
+        {
+            dataGrid.Items.Refresh();
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string filePath = System.IO.Path.Combine(
+                AppContext.BaseDirectory,
+                "diakok.json");
+            string fajlba = JsonSerializer.Serialize(diakok, options);
+            File.WriteAllText(filePath, fajlba);
+        }
         private void HozzaadButton_Click(object sender, RoutedEventArgs e)
         {
             string vezeteknev = vezeteknevTextBox.Text;
@@ -50,7 +65,7 @@ namespace diakok_JSON
             Nev nev = new Nev(vezeteknev, keresztnev);
             Diak ujDiak = new Diak(nev, telefonszam, emailcim, zsebpénz, telefonTipus);
             diakok.Add(ujDiak);
-            dataGrid.Items.Refresh();
+            kiiras();
         }
         private void ModositasButton_Click(object sender, RoutedEventArgs e)
         {
@@ -68,7 +83,7 @@ namespace diakok_JSON
                 selectedDiak.emailcím = emailcim;
                 selectedDiak.zsebpénz = zsebpénz;
                 selectedDiak.telefonTípus = telefonTipus;
-                dataGrid.Items.Refresh();
+                kiiras();
             }
         }
 
@@ -93,7 +108,7 @@ namespace diakok_JSON
             if (dataGrid.SelectedItem is Diak selectedDiak)
             {
                 diakok.Remove(selectedDiak);
-                dataGrid.Items.Refresh();
+                kiiras();
                 dataGrid.SelectedItem = null;
             }
         }
