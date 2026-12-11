@@ -52,5 +52,50 @@ namespace diakok_JSON
             diakok.Add(ujDiak);
             dataGrid.Items.Refresh();
         }
+        private void ModositasButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak selectedDiak)
+            {
+                string vezeteknev = vezeteknevTextBox.Text;
+                string keresztnev = keresztnevTextBox.Text;
+                string telefonszam = telefonszamTextBox.Text;
+                string emailcim = emailcimTextBox.Text;
+                string telefonTipus = telefonTipusComboBox.SelectedItem.ToString();
+                int zsebpénz = int.Parse(zsebpénzTextBox.Text);
+                Nev nev = new Nev(vezeteknev, keresztnev);
+                selectedDiak.név = nev;
+                selectedDiak.telefonszám = telefonszam;
+                selectedDiak.emailcím = emailcim;
+                selectedDiak.zsebpénz = zsebpénz;
+                selectedDiak.telefonTípus = telefonTipus;
+                dataGrid.Items.Refresh();
+            }
+        }
+
+        private void dataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak selectedDiak)
+            {
+                vezeteknevTextBox.Text = selectedDiak.név.vezeteknev;
+                keresztnevTextBox.Text = selectedDiak.név.keresztnev;
+                telefonszamTextBox.Text = selectedDiak.telefonszám;
+                emailcimTextBox.Text = selectedDiak.emailcím;
+                zsebpénzTextBox.Text = selectedDiak.zsebpénz.ToString();
+
+                telefonTipusComboBox.SelectedItem = telefonTipusComboBox.Items
+                    .OfType<ComboBoxItem>()
+                    .FirstOrDefault(item => item.Content?.ToString() == selectedDiak.telefonTípus);
+            }
+        }
+
+        private void TorlesButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak selectedDiak)
+            {
+                diakok.Remove(selectedDiak);
+                dataGrid.Items.Refresh();
+                dataGrid.SelectedItem = null;
+            }
+        }
     }
 }

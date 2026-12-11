@@ -6,9 +6,14 @@
         xmlns:local="clr-namespace:diakok_JSON"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <DataGrid x:Name="dataGrid" AutoGenerateColumns="True" />
-        <StackPanel Grid.Column="0">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <DataGrid x:Name="dataGrid" AutoGenerateColumns="True"
+                  SelectionChanged="dataGrid_SelectionChanged" />
+        <StackPanel Grid.Column="1">
             <Label Content="Vezetéknév" />
             <TextBox x:Name="vezeteknevTextBox" Text="Vezetéknév" Margin="5" />
             <Label Content="Keresztnév" />
@@ -24,6 +29,7 @@
                 <ComboBoxItem Content="Iphone" />
                 <ComboBoxItem Content="Egyéb" />
             </ComboBox>
+            <Button Content="Törlés" Click="TorlesButton_Click" Margin="5" />
         </StackPanel>
     </Grid>
 </Window>
